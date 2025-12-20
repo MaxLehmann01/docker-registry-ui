@@ -1,0 +1,10 @@
+name: docker-registry-ui-dev
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: ./.docker/Dockerfile.dev
+    restart: unless-stopped
+    volumes:
+      - ../src:/app/src
