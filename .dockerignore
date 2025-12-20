@@ -3,4 +3,5 @@ logs
 .docker
 .idea
 .gitignore
+.github
 README.md
