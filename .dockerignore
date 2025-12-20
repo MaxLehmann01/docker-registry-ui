@@ -1,6 +1,7 @@
 node_modules
 logs
 .docker
+public/styles.css
 .idea
 .gitignore
 .github
