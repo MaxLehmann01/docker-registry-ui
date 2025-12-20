@@ -15,5 +15,8 @@
   "bugs": {
     "url": "https://github.com/MaxLehmann01/docker-registry-ui/issues"
   },
-  "homepage": "https://github.com/MaxLehmann01/docker-registry-ui#readme"
+  "homepage": "https://github.com/MaxLehmann01/docker-registry-ui#readme",
+  "devDependencies": {
+    "prettier": "^3.7.4"
+  }
 }
