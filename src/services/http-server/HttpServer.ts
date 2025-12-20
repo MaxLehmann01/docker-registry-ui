@@ -1,6 +1,7 @@
 import cors from 'cors';
 import express from 'express';
 import http from 'http';
+import path from 'path';
 import { THttpServerConfig } from 'src/services/config/Types';
 import AbstractHttpController from 'src/services/http-server/AbstractController';
 import RouteError from 'src/services/http-server/RouteError';
@@ -23,6 +24,9 @@ export default class HttpServer {
 
         this.app.use(express.json());
         this.app.use(cors(HttpServer.config.corsOptions));
+        this.app.set('view engine', 'ejs');
+        this.app.use(express.static(path.join(process.cwd(), 'public')));
+        this.app.set('views', path.join(__dirname, '..', '..', 'views'));
 
         this.app.use(this.router);
 

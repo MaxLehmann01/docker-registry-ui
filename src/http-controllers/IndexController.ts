@@ -18,12 +18,10 @@ export default class IndexHttpController extends AbstractHttpController {
 
     private welcomeRoute(req: Request, res: Response, next: NextFunction): void {
         try {
-            res.status(200).json({
-                message: 'Welcome to the API',
-                data: {
-                    NODE_ENV: Config.get<string>('NODE_ENV'),
-                    TZ: Config.get<string>('TZ'),
-                },
+            res.status(200).render('Index', {
+                title: 'Welcome to the API',
+                NODE_ENV: Config.get<string>('NODE_ENV'),
+                TZ: Config.get<string>('TZ'),
             });
         } catch (e) {
             next(e);
