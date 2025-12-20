@@ -1,0 +1,19 @@
+{
+  "name": "docker-registry-ui",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MaxLehmann01/docker-registry-ui.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/MaxLehmann01/docker-registry-ui/issues"
+  },
+  "homepage": "https://github.com/MaxLehmann01/docker-registry-ui#readme"
+}
