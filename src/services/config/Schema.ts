@@ -13,4 +13,8 @@ export default {
         type: 'string',
         required: true,
     },
+    CORS_WHITELIST: {
+        type: 'string',
+        required: true,
+    },
 } as TConfigSchema;
