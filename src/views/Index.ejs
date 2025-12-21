@@ -1,18 +1,24 @@
 <!doctype html>
-<html>
+<html class="h-screen">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title><%= title %></title>
         <link rel="icon" type="image/svg" href="/favicon.svg" />
         <link rel="stylesheet" href="/styles.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+              rel="stylesheet">
+        <title>Docker-Registry-UI</title>
     </head>
-    <body class="p-6">
-        <h1 class="text-2xl font-bold"><%= title %></h1>
-
-        <div class="mt-4">
-            <p>NODE_ENV: <%= NODE_ENV %></p>
-            <p>TZ: <%= TZ %></p>
+    <body class="bg-white md:h-screen">
+        <div class="w-full h-full flex flex-col md:flex-row md:pt-8 md:pb-8">
+            <div class="md:w-64 md:h-full md:pl-0 flex-shrink-0">
+                <%- include("Navigation") %>
+            </div>
+            <div class="flex-1 h-full overflow-y-auto px-4 py-4 md:px-8 md:pt-0">
+                <%- include(view, locals) %>
+            </div>
         </div>
     </body>
 </html>

@@ -1,0 +1,140 @@
+<%
+const formatBytes = (bytes) => {
+    if (typeof bytes !== 'number') return '—';
+    const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+    let value = bytes;
+    let unitIndex = 0;
+    while (value >= 1024 && unitIndex < units.length - 1) {
+        value /= 1024;
+        unitIndex++;
+    }
+    const precision = value >= 100 ? 0 : value >= 10 ? 1 : 2;
+    return `${value.toFixed(precision)} ${units[unitIndex]}`;
+};
+
+const formatDate = (input) => {
+    if (!input) return '—';
+    try {
+        const date = new Date(input);
+        if (Number.isNaN(date.getTime())) return input;
+        return date.toLocaleString();
+    } catch (err) {
+        return input;
+    }
+};
+
+const tagMeta = Array.isArray(tagDetails) && tagDetails.length ? tagDetails : (tags || []).map((tag) => ({ reference: tag }));
+const repoStats = stats || {
+    tagCount: tags?.length ?? 0,
+    uniqueDigestCount: tagDetails?.length ?? 0,
+    multiArchTagCount: 0,
+};
+%>
+
+<section class="bg-white rounded-3xl border border-slate-200 shadow-xl px-4 md:px-8 py-6">
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+            <p class="text-sm uppercase tracking-[0.3em] text-slate-400">Repository</p>
+            <h1 class="text-3xl font-semibold text-slate-900 mt-2"><%= repository; %></h1>
+        </div>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-slate-100 bg-slate-50 px-5 py-4">
+            <p class="text-xs uppercase tracking-wide text-slate-500">Tags</p>
+            <p class="mt-2 text-2xl font-semibold text-slate-900"><%= repoStats.tagCount ?? tagMeta.length; %></p>
+            <p class="text-sm text-slate-500">Total available tags</p>
+        </div>
+        <div class="rounded-2xl border border-slate-100 bg-slate-50 px-5 py-4">
+            <p class="text-xs uppercase tracking-wide text-slate-500">Unique Digests</p>
+            <p class="mt-2 text-2xl font-semibold text-slate-900"><%= repoStats.uniqueDigestCount ?? 0; %></p>
+            <p class="text-sm text-slate-500">Deduplicated manifests</p>
+        </div>
+        <div class="rounded-2xl border border-slate-100 bg-slate-50 px-5 py-4">
+            <p class="text-xs uppercase tracking-wide text-slate-500">Multi-Arch</p>
+            <p class="mt-2 text-2xl font-semibold text-slate-900"><%= repoStats.multiArchTagCount ?? 0; %></p>
+            <p class="text-sm text-slate-500">Tags with manifest lists</p>
+        </div>
+    </div>
+</section>
+
+<section class="mt-6 md:mt-8 bg-white rounded-3xl border border-slate-200 shadow-xl px-4 md:px-8 py-6">
+    <div class="flex items-center justify-between flex-wrap gap-4">
+        <div>
+            <h2 class="text-xl font-semibold text-slate-900">Tags</h2>
+        </div>
+    </div>
+
+    <% if (tagMeta.length === 0) { %>
+        <p class="mt-6 text-sm text-slate-500">This repository does not contain tags yet.</p>
+    <% } else { %>
+        <div class="mt-6 grid grid-cols-1 gap-5">
+            <% tagMeta.forEach((detail) => { %>
+                <article class="rounded-2xl border border-slate-100 bg-slate-50/70 px-6 py-5 shadow-sm">
+                    <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                        <div>
+                            <p class="text-xs uppercase tracking-wide text-slate-500">Tag</p>
+                            <h3 class="text-2xl font-semibold text-slate-900 break-words"><%= detail.reference; %></h3>
+                            <p class="text-sm text-slate-500">Digest: <span
+                                        class="font-mono text-xs break-all"><%= detail.digest ?? '—'; %></span></p>
+                        </div>
+                        <form method="post"
+                              action="/repository/<%= encodeURIComponent(repository); %>/tags/<%= encodeURIComponent(detail.reference); %>/delete"
+                              onsubmit="return confirm('Delete tag <%= detail.reference; %>?');">
+                            <button type="submit"
+                                    class="inline-flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-100">
+                                Delete Tag
+                            </button>
+                        </form>
+                    </div>
+
+                    <dl class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                        <div>
+                            <dt class="text-xs uppercase tracking-wide text-slate-500">Created</dt>
+                            <dd class="text-sm text-slate-900 mt-1 break-words"><%= formatDate(detail.created); %></dd>
+                        </div>
+                        <div>
+                            <dt class="text-xs uppercase tracking-wide text-slate-500">Image</dt>
+                            <dd class="text-sm text-slate-900 mt-1 break-words"><%= [detail.os, detail.architecture].filter(Boolean).join(' / ') || (detail.isMultiArch ? 'Multi-arch manifest list' : '—'); %></dd>
+                        </div>
+                        <div>
+                            <dt class="text-xs uppercase tracking-wide text-slate-500">Size</dt>
+                            <dd class="text-sm text-slate-900 mt-1 break-words"><%= detail.totalLayerBytes ? formatBytes(detail.totalLayerBytes) : '—'; %></dd>
+                        </div>
+                        <div>
+                            <dt class="text-xs uppercase tracking-wide text-slate-500">Media Type</dt>
+                            <dd class="text-sm text-slate-900 mt-1 break-words"><%= detail.mediaType ?? '—'; %></dd>
+                        </div>
+                    </dl>
+
+                    <% if (detail.platforms && detail.platforms.length) { %>
+                        <div class="mt-4">
+                            <p class="text-xs uppercase tracking-wide text-slate-500 mb-2">Platforms</p>
+                            <div class="flex flex-wrap gap-2">
+                                <% detail.platforms.forEach((platform) => { %>
+                                    <span class="inline-flex items-center rounded-full bg-white border border-slate-200 px-3 py-1 text-xs font-medium text-slate-700 break-words">
+                                        <%= [platform.platform?.os, platform.platform?.architecture, platform.platform?.variant].filter(Boolean).join(' / ') || platform.digest; %>
+                                    </span>
+                                <% }); %>
+                            </div>
+                        </div>
+                    <% } %>
+
+                    <% if (detail.labels && Object.keys(detail.labels).length) { %>
+                        <div class="mt-4">
+                            <p class="text-xs uppercase tracking-wide text-slate-500 mb-2">Labels</p>
+                            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                                <% Object.entries(detail.labels).forEach(([key, value]) => { %>
+                                    <div class="rounded-2xl bg-white border border-slate-100 px-4 py-2">
+                                        <p class="text-xs font-semibold text-slate-500 break-words"><%= key; %></p>
+                                        <p class="text-sm text-slate-900 break-words"><%= value; %></p>
+                                    </div>
+                                <% }); %>
+                            </div>
+                        </div>
+                    <% } %>
+                </article>
+            <% }); %>
+        </div>
+    <% } %>
+</section>
