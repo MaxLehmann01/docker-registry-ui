@@ -1,6 +1,9 @@
 <nav class="w-full md:w-64 md:h-full bg-white text-slate-900 shadow-xl max-md:rounded-b-3xl min-md:rounded-r-3xl border border-slate-200 flex flex-col">
     <div class="px-6 py-4 md:py-8 border-b border-slate-100">
-        <h1 class="text-2xl font-semibold">Docker-Registry-UI</h1>
+        <a href="/"
+           class="inline-flex items-baseline gap-2 text-slate-900 hover:text-slate-700 focus-visible:outline-none">
+            <h1 class="text-2xl font-semibold">Docker-Registry-UI</h1>
+        </a>
     </div>
     <div class="flex-1 overflow-y-auto px-4 py-4 md:py-5 max-h-80 md:max-h-none">
         <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500 mb-2">Repositories</h2>
@@ -8,13 +11,13 @@
             <ul class="space-y-1.5">
                 <% repositories.forEach((repository) => { %>
                     <li>
-                        <a href="/repository/<%= encodeURIComponent(repository) %>"
+                        <a href="/repository/<%= encodeURIComponent(repository) ;%>"
                            class="flex items-center gap-2 rounded-2xl border border-transparent px-4 py-2.5 text-sm font-medium text-slate-700 transition-all duration-150 hover:bg-slate-50 hover:text-slate-900 hover:border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-300">
                             <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
-                            <span class="truncate"><%= repository %></span>
+                            <span class="truncate"><%= repository ;%></span>
                         </a>
                     </li>
-                <% }) %>
+                <% }); %>
             </ul>
         <% } else { %>
             <p class="text-sm text-slate-400">No repositories found.</p>
