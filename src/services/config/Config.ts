@@ -1,5 +1,5 @@
 import { CorsOptions } from 'cors';
-import { TConfigSchema, THttpServerConfig, TLoggerConfig } from 'src/services/config/Types';
+import { TConfigSchema, TDockerRegistryConfig, THttpServerConfig, TLoggerConfig } from 'src/services/config/Types';
 
 export default class Config {
     private static values: Record<string, string | number | boolean | undefined> = {};
@@ -72,6 +72,14 @@ export default class Config {
         return {
             port: 80,
             corsOptions: Config.getCorsOptions(),
+        };
+    }
+
+    public static getDockerRegistryConfig(): TDockerRegistryConfig {
+        return {
+            url: Config.get<string>('DOCKER_REGISTRY_URL'),
+            basicUsername: Config.get<string>('DOCKER_REGISTRY_BASIC_USERNAME'),
+            basicPassword: Config.get<string>('DOCKER_REGISTRY_BASIC_PASSWORD'),
         };
     }
 

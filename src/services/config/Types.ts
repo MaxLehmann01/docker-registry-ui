@@ -31,4 +31,10 @@ type THttpServerConfig = {
     corsOptions: CorsOptions;
 };
 
-export type { TConfigSchema, TLoggerConfig, THttpServerConfig };
+type TDockerRegistryConfig = {
+    url: string;
+    basicUsername: string;
+    basicPassword: string;
+};
+
+export type { TConfigSchema, TLoggerConfig, THttpServerConfig, TDockerRegistryConfig };

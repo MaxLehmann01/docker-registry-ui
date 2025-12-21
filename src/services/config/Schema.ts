@@ -17,4 +17,18 @@ export default {
         type: 'string',
         required: true,
     },
+    DOCKER_REGISTRY_URL: {
+        type: 'string',
+        required: true,
+    },
+    DOCKER_REGISTRY_BASIC_USERNAME: {
+        type: 'string',
+        required: false,
+        defaultValue: 'skip',
+    },
+    DOCKER_REGISTRY_BASIC_PASSWORD: {
+        type: 'string',
+        required: false,
+        defaultValue: 'skip',
+    },
 } as TConfigSchema;
