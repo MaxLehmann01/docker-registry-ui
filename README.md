@@ -32,3 +32,22 @@ To create the override file, look at the `.docker/compose.dev.override.yml.examp
 | `npm run dev:stop`   | Stops the Docker Compose development                                        |
 | `npm run dev:stop-v` | Stops the Docker Compose development and removes volumes                    |
 
+## Building the App
+
+To build the production docker image, run this command in the project root directory:
+`docker build -f .docker/Dockerfile.prod -t IMAGE_NAME:TAG .`
+
+## Important Note
+
+Deleting tags in a Docker registry is deactivated by default. \
+To enable tag deletion, you need to set this specifically in your `config.yml` of your Docker registry.
+
+```yaml
+...
+
+storage:
+  delete:
+    enabled: true
+
+...
+```
